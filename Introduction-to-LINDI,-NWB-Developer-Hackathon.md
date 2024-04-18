@@ -116,7 +116,6 @@ client.attrs['new_attribute'] = 'new_value'
 # Save the changes to a new .nwb.lindi.json file
 rfs_new = client.to_reference_file_system()
 with open('new.nwb.lindi.json', 'w') as f:
-with open('new.nwb.lindi.json', 'w') as f:
     f.write(json.dumps(rfs_new, indent=2, sort_keys=True))
 ```
 
