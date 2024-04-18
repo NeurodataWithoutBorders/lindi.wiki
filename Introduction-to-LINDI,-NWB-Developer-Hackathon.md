@@ -30,6 +30,8 @@ This project was inspired by [kerchunk](https://github.com/fsspec/kerchunk) and 
 
 ## DANDI Integration (WIP)
 
+https://gui-staging.dandiarchive.org/dandiset/213569/draft/files?location=000946%2Fsub-BH494&page=1
+
 ![image](https://github.com/flatironinstitute/neurosift/assets/3679296/2f3be2f5-0f30-443a-be5a-96e11cd884f7)
 
 ## Advantages over HDF5
