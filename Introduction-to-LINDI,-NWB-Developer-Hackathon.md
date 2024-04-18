@@ -86,7 +86,7 @@ import pynwb
 import lindi
 
 # URL of the remote .nwb.lindi.json file
-url = 'https://kerchunk.neurosift.org/dandi/dandisets/000939/assets/11f512ba-5bcf-4230-a8cb-dc8d36db38cb/zarr.json'
+url = 'https://lindi.neurosift.org/dandi/dandisets/000939/assets/11f512ba-5bcf-4230-a8cb-dc8d36db38cb/zarr.json'
 
 # Load the h5py-like client for the reference file system
 client = lindi.LindiH5pyFile.from_reference_file_system(url)
