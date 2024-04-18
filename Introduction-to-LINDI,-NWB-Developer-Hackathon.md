@@ -32,6 +32,21 @@ This project was inspired by [kerchunk](https://github.com/fsspec/kerchunk) and 
 
 ![image](https://github.com/flatironinstitute/neurosift/assets/3679296/2f3be2f5-0f30-443a-be5a-96e11cd884f7)
 
+## Advantages over HDF5
+
+* Efficient remote access: Lazy reading from remote HDF5 is inherently inefficient. Many serial requests are needed to load metadata. LINDI is as efficient as Zarr for remote access.
+* Flexible data composition without duplication.
+* Scalability
+* Accessibility and interoperability: JSON is more widely supported than HDF5.
+* Custom compression codecs
+
+**Cons**: requires more than one file to represent the data.
+
+## Advantages over traditional Zarr
+
+* More flexible in terms of where data chunks are stored.
+* Supports HDF5 features such as scalar datasets, references, and compound data types.
+
 ### Represent a remote NWB/HDF5 file as a .nwb.lindi.json file
 
 ```python
@@ -163,7 +178,7 @@ Note that we do not currently support external links.
 - `object_id`: The object_id attribute of the target object (for validation).
 - `source_object_id`: The object_id attribute of the source object (for validation).
 
-The largely follows the [convention used by hdmf-zarr](https://hdmf-zarr.readthedocs.io/en/latest/storage.html#storing-object-references-in-attributes). 
+The largely follows the [convention used by hdmf-zarr](https://hdmf-zarr.readthedocs.io/en/latest/storage.html#storing-object-references-in-attributes).
 
 HDF5 references can appear within both attributes and datasets. For attributes, the value of the attribute is a dict in the above form. For datasets, the value of an item within the dataset is a dict in the above form.
 
@@ -180,4 +195,3 @@ Zarr arrays can represent compound data types from HDF5 datasets. The `_COMPOUND
 ### `_EXTERNAL_ARRAY_LINK = {'link_type': 'hdf5_dataset', 'url': '...', 'name': '...'}`
 
 For datasets with an extensive number of chunks such that inclusion in the Zarr or reference file system is impractical, LINDI uses the `_EXTERNAL_ARRAY_LINK` attribute on a Zarr array. This attribute points to an external HDF5 file, specifying the `url` for remote access (or local path) and the `name` of the target dataset within that file. When slicing that dataset, the `LindiH5pyClient` will handle data retrieval, leveraging `h5py` and `remfile` for remote access.
-
