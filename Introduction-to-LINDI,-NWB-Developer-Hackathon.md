@@ -36,6 +36,7 @@ This project was inspired by [kerchunk](https://github.com/fsspec/kerchunk) and 
 
 * Efficient remote access: Lazy reading from remote HDF5 is inherently inefficient. Many serial requests are needed to load metadata. LINDI is as efficient as Zarr for remote access.
 * Flexible data composition without duplication.
+* Ability to edit files without rewriting / re-uploading
 * Scalability
 * Accessibility and interoperability: JSON is more widely supported than HDF5.
 * Custom compression codecs
